@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attention Visualizer — English to French NMT</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Machine Translation Attention Visualizer</h1>
+      <p class="subtitle">
+        Bidirectional GRU Encoder &middot; Bahdanau Additive Attention &middot; English &rarr; French
+      </p>
+    </header>
+
+    <section class="card translator-card">
+      <label for="source-input" class="field-label">English Sentence</label>
+      <div class="input-row">
+        <textarea
+          id="source-input"
+          rows="2"
+          maxlength="500"
+          placeholder="Enter an English sentence (e.g., Where is the train station?)..."
+        >I want to go home.</textarea>
+        <button id="translate-btn" type="button">Translate</button>
+      </div>
+
+      <div class="samples-row" aria-label="Sample sentences">
+        <span class="samples-label">Try:</span>
+        <button type="button" class="sample-chip" data-text="I want to go home.">I want to go home.</button>
+        <button type="button" class="sample-chip" data-text="How are you today?">How are you today?</button>
+        <button type="button" class="sample-chip" data-text="Where is the train station?">Where is the train station?</button>
+        <button type="button" class="sample-chip" data-text="She likes to read books.">She likes to read books.</button>
+        <button type="button" class="sample-chip" data-text="Can you help me please?">Can you help me please?</button>
+      </div>
+
+      <div id="error-banner" class="error-banner" hidden></div>
+
+      <div class="translation-box">
+        <div class="translation-header">
+          <span class="field-label">Generated French Translation</span>
+          <span id="status-badge" class="status-badge" hidden>Translating...</span>
+        </div>
+        <p id="translation-output" class="translation-output">
+          Click <strong>Translate</strong> to generate a French translation and inspect attention weights.
+        </p>
+      </div>
+    </section>
+
+    <section id="heatmap-card" class="card heatmap-card" hidden>
+      <div class="heatmap-header">
+        <div>
+          <h2>Attention Weight Heatmap</h2>
+          <p class="heatmap-subtitle">
+            X-axis: Source English tokens &middot; Y-axis: Generated French tokens. Hover any cell to inspect exact alignment weights.
+          </p>
+        </div>
+        <div class="legend" aria-label="Attention weight scale">
+          <span>0.00</span>
+          <div class="legend-bar"></div>
+          <span>1.00</span>
+        </div>
+      </div>
+
+      <div id="hover-readout" class="hover-readout">
+        Hover over a heatmap cell to inspect <strong>source &rarr; target</strong> attention weight.
+      </div>
+
+      <div id="heatmap-scroll" class="heatmap-scroll">
+        <div id="heatmap-container" class="heatmap-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cell-tooltip" class="cell-tooltip" hidden></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

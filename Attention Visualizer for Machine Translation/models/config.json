@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "max_pairs": 20000,
+  "train_size": 16000,
+  "val_size": 2000,
+  "test_size": 2000,
+  "src_vocab_size": 5000,
+  "tgt_vocab_size": 6000,
+  "max_src_len": 13,
+  "max_tgt_len": 17,
+  "embedding_dim": 128,
+  "units": 192,
+  "attn_units": 96,
+  "dropout_rate": 0.15,
+  "batch_size": 128,
+  "start_id": 2,
+  "end_id": 3
+}
